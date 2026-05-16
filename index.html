@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#13091f">
+  <meta name="description" content="问道合婚命理参考 H5，支持基础信息输入、体验运势报告、算法链路占位与微信分享卡片预览。">
+  <meta property="og:title" content="问道合婚命理参考">
+  <meta property="og:description" content="以克制、清明的方式，观照今日关系、财富与行动建议。">
+  <meta property="og:image" content="https://backommi.github.io/plus-app/assets/bazi-share-thumb.png">
+  <meta property="og:url" content="https://backommi.github.io/plus-app/">
+  <title>问道合婚命理参考</title>
+  <style>
+    :root {
+      --bg: #13091f;
+      --ink: #fff8ea;
+      --muted: #c7b9d8;
+      --soft: rgba(255, 248, 234, 0.72);
+      --gold: #f8d88c;
+      --gold-2: #b98538;
+      --violet: #8f63ff;
+      --pine: #58b7a2;
+      --jade: #b9e7d3;
+      --plum: #241133;
+      --panel: rgba(29, 16, 45, 0.82);
+      --panel-2: rgba(46, 27, 67, 0.92);
+      --line: rgba(248, 216, 140, 0.22);
+      --green: #18c66a;
+      --red: #ff9d8f;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--bg);
+    }
+
+    body {
+      min-height: 100%;
+      margin: 0;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 18% 6%, rgba(143, 99, 255, 0.36), transparent 320px),
+        radial-gradient(circle at 86% 0%, rgba(88, 183, 162, 0.18), transparent 260px),
+        radial-gradient(circle at 50% 98%, rgba(65, 196, 255, 0.13), transparent 340px),
+        linear-gradient(145deg, #10071b 0%, #241235 48%, #12081e 100%);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      content: "";
+      pointer-events: none;
+    }
+
+    body::before {
+      background-image:
+        radial-gradient(circle, rgba(255, 248, 234, 0.78) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(248, 216, 140, 0.46) 0 1px, transparent 1.7px);
+      background-position: 0 0, 36px 52px;
+      background-size: 94px 94px, 142px 142px;
+      opacity: 0.42;
+    }
+
+    body::after {
+      background:
+        linear-gradient(90deg, transparent 49.8%, rgba(248, 216, 140, 0.05) 50%, transparent 50.2%),
+        linear-gradient(0deg, transparent 49.8%, rgba(248, 216, 140, 0.04) 50%, transparent 50.2%);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(circle at 50% 15%, black, transparent 68%);
+      opacity: 0.58;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .page {
+      width: min(100%, 540px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 18px 16px 36px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px 2px 18px;
+    }
+
+    .hero::before {
+      position: absolute;
+      left: 50%;
+      top: 90px;
+      width: min(92vw, 520px);
+      height: 230px;
+      content: "";
+      transform: translateX(-50%);
+      pointer-events: none;
+      opacity: 0.42;
+      background:
+        linear-gradient(152deg, transparent 0 24%, rgba(185, 231, 211, 0.22) 24.3% 25.1%, transparent 25.4%),
+        linear-gradient(28deg, transparent 0 31%, rgba(248, 216, 140, 0.2) 31.3% 32%, transparent 32.4%),
+        linear-gradient(168deg, transparent 0 38%, rgba(185, 231, 211, 0.16) 38.3% 39%, transparent 39.4%);
+      mask-image: linear-gradient(180deg, black, transparent 86%);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #e8f5df;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(248, 216, 140, 0.48);
+      border-radius: 50%;
+      background:
+        conic-gradient(from 40deg, rgba(248, 216, 140, 0.16), rgba(88, 183, 162, 0.4), rgba(143, 99, 255, 0.2), rgba(248, 216, 140, 0.18)),
+        rgba(19, 9, 31, 0.82);
+      box-shadow: 0 0 22px rgba(248, 216, 140, 0.22);
+    }
+
+    .status-pill {
+      min-height: 30px;
+      border: 1px solid rgba(248, 216, 140, 0.24);
+      border-radius: 999px;
+      padding: 0 11px;
+      display: inline-flex;
+      align-items: center;
+      color: rgba(255, 248, 234, 0.82);
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-main {
+      text-align: left;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 420px;
+      margin-bottom: 14px;
+      color: #fff0bf;
+      font-size: clamp(36px, 11vw, 58px);
+      line-height: 1.04;
+      font-weight: 900;
+      letter-spacing: 0;
+      text-shadow: 0 0 28px rgba(248, 216, 140, 0.28);
+    }
+
+    .lead {
+      max-width: 410px;
+      margin-bottom: 22px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.72;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 24px 0 24px;
+    }
+
+    .metric {
+      min-height: 74px;
+      border: 1px solid rgba(248, 216, 140, 0.18);
+      border-radius: var(--radius);
+      padding: 11px 9px;
+      background: rgba(16, 7, 27, 0.48);
+      backdrop-filter: blur(14px);
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--gold);
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 5px;
+      color: rgba(199, 185, 216, 0.88);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .down-hint {
+      margin-top: auto;
+      color: rgba(248, 216, 140, 0.62);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .card {
+      position: relative;
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+        var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .card::before {
+      position: absolute;
+      top: 0;
+      left: 18px;
+      right: 18px;
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, transparent, rgba(248, 216, 140, 0.82), transparent);
+    }
+
+    .card-pad {
+      padding: 18px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 15px;
+    }
+
+    .section-title strong {
+      display: block;
+      color: #fff1c7;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .section-title span {
+      display: block;
+      margin-top: 4px;
+      color: rgba(199, 185, 216, 0.88);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .mini-label {
+      flex: 0 0 auto;
+      min-height: 26px;
+      border: 1px solid rgba(248, 216, 140, 0.22);
+      border-radius: 999px;
+      padding: 4px 9px;
+      color: var(--gold);
+      font-size: 11px;
+      background: rgba(248, 216, 140, 0.08);
+    }
+
+    form {
+      display: grid;
+      gap: 13px;
+    }
+
+    .field label,
+    .field-title {
+      display: block;
+      margin-bottom: 7px;
+      color: #ebddfa;
+      font-size: 13px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid rgba(248, 216, 140, 0.25);
+      border-radius: var(--radius);
+      outline: none;
+      padding: 0 13px;
+      color: var(--ink);
+      font: inherit;
+      background: rgba(7, 3, 15, 0.55);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: rgba(248, 216, 140, 0.78);
+      box-shadow: 0 0 0 3px rgba(248, 216, 140, 0.13);
+      background: rgba(10, 5, 20, 0.78);
+    }
+
+    input::placeholder {
+      color: rgba(199, 185, 216, 0.58);
+    }
+
+    select option {
+      color: #1a1028;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .segmented.two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .segmented input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .segmented span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      border: 1px solid rgba(248, 216, 140, 0.2);
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 14px;
+      background: rgba(8, 4, 16, 0.42);
+    }
+
+    .segmented input:checked + span {
+      border-color: rgba(248, 216, 140, 0.82);
+      color: #251220;
+      background: linear-gradient(135deg, #fff1bd, #f1c16c 56%, #ab7330);
+      box-shadow: 0 9px 24px rgba(248, 216, 140, 0.22);
+    }
+
+    .button-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    button {
+      min-height: 50px;
+      border: 0;
+      border-radius: var(--radius);
+      color: #261220;
+      font: inherit;
+      font-weight: 900;
+      letter-spacing: 0;
+      cursor: pointer;
+      background: linear-gradient(135deg, #fff2c2 0%, #e9c986 42%, #6dbba5 100%);
+      box-shadow: 0 12px 30px rgba(185, 133, 56, 0.34);
+    }
+
+    button.secondary {
+      color: #f7eaff;
+      border: 1px solid rgba(248, 216, 140, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: none;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .hint,
+    .fine-print {
+      color: rgba(199, 185, 216, 0.82);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .fine-print {
+      margin: 0;
+    }
+
+    .error {
+      display: none;
+      border: 1px solid rgba(255, 157, 143, 0.42);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      color: var(--red);
+      font-size: 13px;
+      line-height: 1.55;
+      background: rgba(255, 112, 93, 0.09);
+    }
+
+    .result {
+      display: none;
+    }
+
+    .report-head {
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 84% 5%, rgba(248, 216, 140, 0.18), transparent 170px),
+        rgba(255, 255, 255, 0.03);
+    }
+
+    .score-row {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 15px;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .score-orb {
+      display: grid;
+      place-items: center;
+      width: 108px;
+      height: 108px;
+      border: 1px solid rgba(248, 216, 140, 0.52);
+      border-radius: 50%;
+      color: var(--gold);
+      font-size: 28px;
+      font-weight: 900;
+      background:
+        radial-gradient(circle, rgba(248, 216, 140, 0.2), transparent 58%),
+        conic-gradient(rgba(248, 216, 140, 0.96), rgba(143, 99, 255, 0.35), rgba(248, 216, 140, 0.96));
+      box-shadow: inset 0 0 0 9px rgba(19, 9, 31, 0.9), 0 0 36px rgba(248, 216, 140, 0.25);
+    }
+
+    .summary {
+      margin: 0;
+      color: #f5eaff;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      border: 1px solid rgba(248, 216, 140, 0.22);
+      border-radius: 999px;
+      padding: 0 10px;
+      color: #ffe7a8;
+      font-size: 12px;
+      background: rgba(248, 216, 140, 0.08);
+    }
+
+    .fortune-list {
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .fortune-item {
+      border: 1px solid rgba(248, 216, 140, 0.18);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: rgba(8, 4, 16, 0.36);
+    }
+
+    .fortune-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .fortune-name {
+      color: #fff0c2;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .score-chip {
+      color: var(--gold);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .bar {
+      height: 7px;
+      margin-bottom: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .bar i {
+      display: block;
+      width: var(--value);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--violet), var(--gold));
+    }
+
+    .fortune-text {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.72;
+    }
+
+    .analysis-grid {
+      display: grid;
+      gap: 12px;
+      padding: 0 16px 16px;
+    }
+
+    .analysis-panel {
+      border: 1px solid rgba(248, 216, 140, 0.18);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: rgba(248, 216, 140, 0.06);
+    }
+
+    .analysis-panel h3 {
+      margin: 0 0 10px;
+      color: #fff0c2;
+      font-size: 15px;
+    }
+
+    .pillar-grid,
+    .element-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .placeholder-cell {
+      min-height: 64px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius);
+      padding: 9px 4px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .placeholder-cell small {
+      display: block;
+      margin-bottom: 6px;
+      color: rgba(199, 185, 216, 0.76);
+      font-size: 11px;
+    }
+
+    .placeholder-cell strong {
+      color: #fff1c7;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .element-grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .element-cell {
+      min-height: 72px;
+      border-radius: var(--radius);
+      padding: 9px 4px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .element-cell strong {
+      display: block;
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    .element-cell span {
+      display: block;
+      margin-top: 6px;
+      color: rgba(255, 248, 234, 0.82);
+      font-size: 13px;
+    }
+
+    .algorithm-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .algorithm-list li {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding-bottom: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .algorithm-list li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .algorithm-list b {
+      color: #ffe6a4;
+      font-weight: 800;
+    }
+
+    .warning-box {
+      margin-top: 12px;
+      border: 1px solid rgba(255, 157, 143, 0.34);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+      color: #ffd1ca;
+      font-size: 12px;
+      line-height: 1.65;
+      background: rgba(255, 112, 93, 0.08);
+    }
+
+    .share-section {
+      display: none;
+    }
+
+    .wechat-stage {
+      display: grid;
+      gap: 12px;
+    }
+
+    .wechat-phone {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #ededed;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.3);
+    }
+
+    .wechat-top {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111;
+      font-size: 14px;
+      font-weight: 700;
+      background: #f7f7f7;
+      border-bottom: 1px solid #dedede;
+    }
+
+    .wechat-chat {
+      padding: 18px 14px 20px;
+    }
+
+    .chat-card {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 10px;
+      width: min(100%, 310px);
+      margin-left: auto;
+      border-radius: 7px;
+      padding: 10px;
+      background: #fff;
+      color: #191919;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .share-thumb {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      border-radius: 6px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 40%, #fff6cf 0 13%, #d5b36f 14% 30%, transparent 31%),
+        conic-gradient(from 25deg, #1f3a34, #58b7a2, #d9a64b, #2a123e, #1f3a34);
+    }
+
+    .share-thumb::after {
+      position: absolute;
+      inset: 18px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 244, 202, 0.72);
+      border-radius: 50%;
+      content: "道";
+      color: #fff2c5;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .chat-card strong,
+    .moments-card strong {
+      display: -webkit-box;
+      margin-bottom: 5px;
+      color: #161616;
+      font-size: 14px;
+      line-height: 1.35;
+      overflow: hidden;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .chat-card p,
+    .moments-card p {
+      margin: 0;
+      color: #777;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .wechat-moments {
+      border-radius: var(--radius);
+      padding: 14px;
+      color: #111;
+      background: #fff;
+    }
+
+    .moments-head {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+      color: #5b6f9b;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 5px;
+      color: #fff2c5;
+      background: linear-gradient(135deg, #2b153e, #8f63ff);
+    }
+
+    .moments-card {
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      gap: 10px;
+      padding: 9px;
+      background: #f3f3f3;
+    }
+
+    .share-config {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .config-line {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .config-line b {
+      color: #ffe6a4;
+    }
+
+    .footer {
+      margin: 18px 3px 0;
+      color: rgba(199, 185, 216, 0.76);
+      font-size: 11px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.36s ease both;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 390px) {
+      .page {
+        padding-inline: 12px;
+      }
+
+      .hero-metrics,
+      .grid-2,
+      .score-row,
+      .button-row {
+        grid-template-columns: 1fr;
+      }
+
+      .pillar-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .element-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .algorithm-list li,
+      .config-line {
+        grid-template-columns: 1fr;
+      }
+
+      .score-orb {
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starCanvas" aria-hidden="true"></canvas>
+
+  <main class="page">
+    <header class="hero">
+      <div class="brand-row">
+        <div class="brand">
+          <span class="brand-mark">道</span>
+          <span>武当问道 · 合婚命理</span>
+        </div>
+        <span class="status-pill">H5 体验版</span>
+      </div>
+
+      <div class="hero-main">
+        <h1>问道合婚 命理参考</h1>
+        <p class="lead">取一点武当山水的清静气质，用克制的方式呈现命理参考。当前页面提供可体验的运势报告、微信分享卡片预览，以及严格按产品文档预留的八字排盘与合婚算法链路。</p>
+        <div class="hero-metrics" aria-label="核心能力">
+          <div class="metric">
+            <strong>三项</strong>
+            <span>爱情、财富、今日吉凶</span>
+          </div>
+          <div class="metric">
+            <strong>七步</strong>
+            <span>排盘算法链路占位</span>
+          </div>
+          <div class="metric">
+            <strong>微信</strong>
+            <span>聊天与朋友圈卡片</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="down-hint">向下填写信息开始体验</div>
+    </header>
+
+    <section class="card card-pad" aria-labelledby="formTitle">
+      <div class="section-title" id="formTitle">
+        <div>
+          <strong>填写测算信息</strong>
+          <span>真实排盘需要公历/农历、准确时间和出生地；本 H5 会保留这些入口，方便后续接入排盘服务。</span>
+        </div>
+        <span class="mini-label">P0 表单</span>
+      </div>
+
+      <form id="fortuneForm" novalidate>
+        <div class="field">
+          <label for="name">姓名或昵称</label>
+          <input id="name" name="name" type="text" maxlength="12" placeholder="例如：小满" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <span class="field-title">历法类型</span>
+          <div class="segmented two" role="radiogroup" aria-label="历法类型">
+            <label>
+              <input type="radio" name="calendarType" value="公历" checked>
+              <span>公历</span>
+            </label>
+            <label>
+              <input type="radio" name="calendarType" value="农历">
+              <span>农历</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="birthday">出生日期</label>
+            <input id="birthday" name="birthday" type="date" required>
+          </div>
+          <div class="field">
+            <label for="birthClock">出生时间</label>
+            <input id="birthClock" name="birthClock" type="time" value="12:00" required>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="birthPlace">出生地</label>
+            <input id="birthPlace" name="birthPlace" type="text" maxlength="24" placeholder="例如：上海" value="上海">
+          </div>
+          <div class="field">
+            <label for="longitude">经度</label>
+            <input id="longitude" name="longitude" type="number" inputmode="decimal" step="0.0001" min="-180" max="180" placeholder="121.4737">
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-title">性别</span>
+          <div class="segmented" role="radiogroup" aria-label="性别">
+            <label>
+              <input type="radio" name="gender" value="女" checked>
+              <span>女</span>
+            </label>
+            <label>
+              <input type="radio" name="gender" value="男">
+              <span>男</span>
+            </label>
+            <label>
+              <input type="radio" name="gender" value="其他">
+              <span>其他</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button type="submit">生成体验报告</button>
+          <button class="secondary" type="button" id="rerollButton">重新算一次</button>
+        </div>
+
+        <div class="error" id="errorBox" role="alert"></div>
+        <p class="fine-print">合规口径：本报告使用“参考”“倾向”“建议”等表达，不使用“100%准确”“命中注定”等绝对化说法。</p>
+      </form>
+    </section>
+
+    <section class="card result" id="resultCard" aria-live="polite">
+      <div class="report-head">
+        <div class="section-title">
+          <div>
+            <strong id="reportTitle">命理参考报告</strong>
+            <span id="reportSubtitle">体验结果会根据输入信息稳定生成，方便测试分享链路。</span>
+          </div>
+          <span class="mini-label" id="reportDate"></span>
+        </div>
+
+        <div class="score-row">
+          <div class="score-orb"><span id="totalScore">--</span></div>
+          <p class="summary" id="summaryText"></p>
+        </div>
+
+        <div class="tag-row" id="profileTags"></div>
+      </div>
+
+      <div class="fortune-list" id="fortuneList"></div>
+
+      <div class="analysis-grid">
+        <div class="analysis-panel">
+          <h3>命盘排盘状态</h3>
+          <div class="pillar-grid" id="pillarGrid"></div>
+          <div class="warning-box" id="algorithmWarning"></div>
+        </div>
+
+        <div class="analysis-panel">
+          <h3>五行体验权重</h3>
+          <div class="element-grid" id="elementGrid"></div>
+          <p class="hint">这里是前端体验权重，不等同于真实五行旺衰。真实判断需结合月令强弱、地支藏干、日主旺衰与用神选取。</p>
+        </div>
+
+        <div class="analysis-panel">
+          <h3>文档算法链路</h3>
+          <ul class="algorithm-list" id="algorithmList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-pad share-section" id="shareSection">
+      <div class="section-title">
+        <div>
+          <strong>微信分享卡片预览</strong>
+          <span>左侧模拟好友聊天卡片，右侧模拟朋友圈信息流。上线时需用 HTTPS 缩略图与后端签名。</span>
+        </div>
+        <span class="mini-label">JSSDK</span>
+      </div>
+
+      <div class="wechat-stage">
+        <div class="wechat-phone">
+          <div class="wechat-top">微信好友</div>
+          <div class="wechat-chat">
+            <div class="chat-card">
+              <div class="share-thumb" aria-hidden="true"></div>
+              <div>
+                <strong id="chatShareTitle">问道合婚命理参考</strong>
+                <p id="chatShareDesc">查看今日爱情、财富与行动建议。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wechat-moments">
+          <div class="moments-head">
+            <span class="avatar">道</span>
+            <span>武当问道 · 合婚命理</span>
+          </div>
+          <div class="moments-card">
+            <div class="share-thumb" aria-hidden="true"></div>
+            <div>
+              <strong id="momentsShareTitle">问道合婚命理参考</strong>
+              <p id="momentsShareDesc">从命理角度观照今日状态，仅供参考。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="share-config" id="shareConfig"></div>
+      <p class="hint">微信分享卡片的标题、描述、链接、缩略图已在 JS 中统一配置。真实微信环境中，后端需要按当前 URL 生成签名，再调用 updateAppMessageShareData 与 updateTimelineShareData。</p>
+    </section>
+
+    <footer class="footer">
+      本页面基于传统文化主题做产品体验设计，当前结果不构成婚恋、财务、健康、法律等正式决策建议。
+    </footer>
+  </main>
+
+  <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+  <script>
+    const BAZI_SERVICE_CONTRACT = {
+      mode: "frontend-demo",
+      precisionTarget: {
+        solarTerm: "服务端预计算表 + 二分查找，目标误差 ±1 分钟",
+        trueSolarTime: "经纬度换算时差修正，目标误差 ±1 分钟",
+        storage: "UTC 统一存储，用户端展示本地时间"
+      },
+      modules: [
+        ["DateConverter", "儒略日、公历农历互转、真太阳时"],
+        ["SolarTerm", "太阳黄经、交节时刻、节气边界"],
+        ["GanZhi", "年柱、月柱、日柱、时柱"],
+        ["ShichenCalc", "五鼠遁、时辰分界、早子时/晚子时"],
+        ["ShiShen", "天干十神、地支藏干、月令强弱"],
+        ["Wuxing", "五行统计、旺衰判断、用神选取"],
+        ["HeHunAnalyzer", "属相合冲、五行互补、日主关系、月令相配、流年合盘"]
+      ]
+    };
+
+    const copy = {
+      summary: [
+        "从体验模型看，今日适合把关系与计划梳理清楚。先做一件最重要的小事，会比等待所谓时机更有效。",
+        "今日能量偏向稳中求进，适合沟通、复盘和制定行动清单。涉及承诺的问题，建议留出确认时间。",
+        "今日更适合降低噪音、回到事实本身。把情绪和判断分开，关系与财务都会更清晰。",
+        "今日行动力较强，但要避免用力过猛。用温和方式推进，会比强硬表达更容易获得支持。"
+      ],
+      love: [
+        "感情上适合直说需求，不宜反复试探。已有伴侣可安排一次高质量沟通，单身者适合轻松社交。",
+        "关系中容易被细节影响心情。建议先确认对方真实意图，再决定下一步表达。",
+        "桃花氛围偏暖，适合主动发起邀请。保持边界和节奏，会让关系推进更自然。",
+        "今日适合修复小误会。表达时少用结论，多讲感受，回应通常会更柔和。"
+      ],
+      wealth: [
+        "财务上宜稳不宜急。适合整理预算、处理账单和检查订阅支出。",
+        "可能出现小额机会或资源线索，但需要你主动跟进。看不懂的收益承诺先不碰。",
+        "适合谈合作与明确分工。钱的部分写清楚，后续摩擦会少很多。",
+        "偏财灵感活跃，但风险识别更重要。今天适合学习和复盘，不适合冲动加码。"
+      ],
+      luck: [
+        "今日宜沟通、学习、整理计划；忌情绪化回复和临时改变关键承诺。",
+        "今日宜处理文书、确认行程、拜访长辈或上级；忌拖延到深夜再做决定。",
+        "今日宜断舍离和复盘；忌把别人的焦虑当成自己的任务。",
+        "今日宜主动求助、及时反馈；忌独自硬扛导致效率下降。"
+      ]
+    };
+
+    const elements = ["金", "木", "水", "火", "土"];
+    const form = document.querySelector("#fortuneForm");
+    const errorBox = document.querySelector("#errorBox");
+    const resultCard = document.querySelector("#resultCard");
+    const shareSection = document.querySelector("#shareSection");
+    const rerollButton = document.querySelector("#rerollButton");
+
+    let lastProfile = null;
+    let rerollSalt = 0;
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const profile = readProfile();
+      if (!profile) return;
+      lastProfile = profile;
+      rerollSalt = 0;
+      renderReport(profile);
+    });
+
+    rerollButton.addEventListener("click", () => {
+      const profile = readProfile({ silent: true }) || lastProfile;
+      if (!profile) {
+        showError("请先填写姓名、出生日期、出生时间和性别。");
+        return;
+      }
+      rerollSalt += 1;
+      lastProfile = profile;
+      renderReport(profile);
+    });
+
+    function readProfile(options = {}) {
+      const name = document.querySelector("#name").value.trim();
+      const birthday = document.querySelector("#birthday").value;
+      const birthClock = document.querySelector("#birthClock").value;
+      const birthPlace = document.querySelector("#birthPlace").value.trim();
+      const longitude = document.querySelector("#longitude").value;
+      const gender = checkedValue("gender");
+      const calendarType = checkedValue("calendarType");
+
+      if (!name || !birthday || !birthClock || !gender || !calendarType) {
+        if (!options.silent) showError("请完整填写姓名、出生日期、出生时间和性别。");
+        return null;
+      }
+
+      const lonNumber = longitude === "" ? null : Number(longitude);
+      if (lonNumber !== null && (Number.isNaN(lonNumber) || lonNumber < -180 || lonNumber > 180)) {
+        if (!options.silent) showError("经度范围应在 -180 到 180 之间。");
+        return null;
+      }
+
+      hideError();
+      return { name, birthday, birthClock, birthPlace, longitude: lonNumber, gender, calendarType };
+    }
+
+    function renderReport(profile) {
+      const seed = hashString(JSON.stringify(profile) + ":" + rerollSalt);
+      const rand = mulberry32(seed);
+      const score = numberIn(rand, 68, 96);
+      const timeInfo = getShichen(profile.birthClock);
+      const solarWarning = getSolarTermWarning(profile.birthday);
+      const elementWeights = createElementWeights(rand);
+      const dominant = elementWeights.slice().sort((a, b) => b.value - a.value)[0].name;
+
+      const result = {
+        score,
+        dominant,
+        luckyColor: pick(rand, ["暗金色", "月白色", "紫晶色", "青绿色", "朱砂红"]),
+        luckyDirection: pick(rand, ["东方", "东南方", "南方", "西南方", "西北方"]),
+        summary: pick(rand, copy.summary),
+        fortunes: [
+          makeFortune(rand, "爱情运势", copy.love),
+          makeFortune(rand, "财富运势", copy.wealth),
+          makeFortune(rand, "今日吉凶", copy.luck)
+        ],
+        timeInfo,
+        solarWarning,
+        elementWeights
+      };
+
+      document.querySelector("#reportTitle").textContent = `${profile.name}的命理参考报告`;
+      document.querySelector("#reportDate").textContent = formatToday();
+      document.querySelector("#totalScore").textContent = result.score;
+      document.querySelector("#summaryText").textContent = result.summary;
+      document.querySelector("#profileTags").innerHTML = [
+        `历法：${profile.calendarType}`,
+        `生日：${profile.birthday}`,
+        `时间：${profile.birthClock}`,
+        `原始时辰：${timeInfo.branch}`,
+        `出生地：${profile.birthPlace || "未填写"}`,
+        `体验喜用：${dominant}`
+      ].map((text) => `<span class="tag">${text}</span>`).join("");
+
+      document.querySelector("#fortuneList").innerHTML = result.fortunes.map((item) => `
+        <article class="fortune-item">
+          <div class="fortune-top">
+            <div class="fortune-name">${item.name}</div>
+            <div class="score-chip">${item.score}分</div>
+          </div>
+          <div class="bar" aria-hidden="true"><i style="--value:${item.score}%"></i></div>
+          <p class="fortune-text">${item.text}</p>
+        </article>
+      `).join("");
+
+      document.querySelector("#pillarGrid").innerHTML = [
+        ["年柱", "待排盘服务"],
+        ["月柱", "待节气交节"],
+        ["日柱", "待儒略日"],
+        ["时柱", timeInfo.branch]
+      ].map(([label, value]) => `
+        <div class="placeholder-cell">
+          <small>${label}</small>
+          <strong>${value}</strong>
+        </div>
+      `).join("");
+
+      document.querySelector("#algorithmWarning").textContent = createAlgorithmWarning(profile, result);
+      document.querySelector("#elementGrid").innerHTML = result.elementWeights.map((item) => `
+        <div class="element-cell">
+          <strong>${item.name}</strong>
+          <span>${item.value}%</span>
+        </div>
+      `).join("");
+
+      document.querySelector("#algorithmList").innerHTML = BAZI_SERVICE_CONTRACT.modules.map(([name, desc]) => `
+        <li><b>${name}</b><span>${desc}</span></li>
+      `).join("");
+
+      const share = createShareData(profile, result);
+      renderSharePreview(share);
+      configureWechatShare(share);
+
+      resultCard.style.display = "block";
+      shareSection.style.display = "block";
+      resultCard.classList.remove("fade-in");
+      shareSection.classList.remove("fade-in");
+      requestAnimationFrame(() => {
+        resultCard.classList.add("fade-in");
+        shareSection.classList.add("fade-in");
+      });
+      resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function makeFortune(rand, name, list) {
+      const score = numberIn(rand, 62, 98);
+      return { name, score, text: pick(rand, list) };
+    }
+
+    function createElementWeights(rand) {
+      const raw = elements.map((name) => ({ name, value: numberIn(rand, 8, 32) }));
+      const total = raw.reduce((sum, item) => sum + item.value, 0);
+      let normalized = raw.map((item) => ({ name: item.name, value: Math.max(5, Math.round(item.value / total * 100)) }));
+      const diff = 100 - normalized.reduce((sum, item) => sum + item.value, 0);
+      normalized[0].value += diff;
+      return normalized;
+    }
+
+    function createAlgorithmWarning(profile, result) {
+      const parts = [
+        `当前为前端体验模式：不伪造年柱、月柱、日柱。真实四柱需由 ${BAZI_SERVICE_CONTRACT.modules[0][0]}、${BAZI_SERVICE_CONTRACT.modules[1][0]}、${BAZI_SERVICE_CONTRACT.modules[2][0]} 联合计算。`,
+        `出生时间已识别为${result.timeInfo.branch}，但真太阳时校正需经度参与。`
+      ];
+      if (profile.longitude === null) {
+        parts.push("你还没有填写经度，后端接入时应通过出生地解析经纬度后再校正。");
+      }
+      if (profile.calendarType === "农历") {
+        parts.push("农历生日需要先做公历转换，再进入节气与干支计算。");
+      }
+      if (result.solarWarning) {
+        parts.push(result.solarWarning);
+      }
+      return parts.join(" ");
+    }
+
+    function createShareData(profile, result) {
+      return {
+        title: `${profile.name}的问道命理参考：${result.score}分`,
+        desc: `观照爱情、财富与今日吉凶。幸运色：${result.luckyColor}，方位：${result.luckyDirection}。`,
+        link: location.href.split("#")[0],
+        imgUrl: "https://backommi.github.io/plus-app/assets/bazi-share-thumb.png"
+      };
+    }
+
+    function renderSharePreview(share) {
+      document.querySelector("#chatShareTitle").textContent = share.title;
+      document.querySelector("#chatShareDesc").textContent = share.desc;
+      document.querySelector("#momentsShareTitle").textContent = share.title;
+      document.querySelector("#momentsShareDesc").textContent = share.desc;
+      document.querySelector("#shareConfig").innerHTML = [
+        ["title", share.title],
+        ["desc", share.desc],
+        ["link", share.link],
+        ["imgUrl", share.imgUrl]
+      ].map(([key, value]) => `<div class="config-line"><b>${key}</b><span>${value}</span></div>`).join("");
+    }
+
+    function configureWechatShare(shareData) {
+      if (!window.wx) return;
+      wx.config({
+        debug: false,
+        appId: "YOUR_WECHAT_APP_ID",
+        timestamp: 0,
+        nonceStr: "YOUR_NONCE_STR",
+        signature: "YOUR_SIGNATURE_FROM_BACKEND",
+        jsApiList: ["updateAppMessageShareData", "updateTimelineShareData"]
+      });
+
+      wx.ready(() => {
+        wx.updateAppMessageShareData({
+          title: shareData.title,
+          desc: shareData.desc,
+          link: shareData.link,
+          imgUrl: shareData.imgUrl
+        });
+        wx.updateTimelineShareData({
+          title: shareData.title,
+          link: shareData.link,
+          imgUrl: shareData.imgUrl
+        });
+      });
+    }
+
+    function getShichen(time) {
+      const [hourText, minuteText] = time.split(":");
+      const hour = Number(hourText);
+      const minute = Number(minuteText);
+      const total = hour * 60 + minute;
+      const table = [
+        ["子时", 23 * 60, 24 * 60 + 59],
+        ["丑时", 1 * 60, 2 * 60 + 59],
+        ["寅时", 3 * 60, 4 * 60 + 59],
+        ["卯时", 5 * 60, 6 * 60 + 59],
+        ["辰时", 7 * 60, 8 * 60 + 59],
+        ["巳时", 9 * 60, 10 * 60 + 59],
+        ["午时", 11 * 60, 12 * 60 + 59],
+        ["未时", 13 * 60, 14 * 60 + 59],
+        ["申时", 15 * 60, 16 * 60 + 59],
+        ["酉时", 17 * 60, 18 * 60 + 59],
+        ["戌时", 19 * 60, 20 * 60 + 59],
+        ["亥时", 21 * 60, 22 * 60 + 59]
+      ];
+      const adjusted = total < 60 ? total + 24 * 60 : total;
+      const found = table.find((item) => adjusted >= item[1] && adjusted <= item[2]);
+      return {
+        branch: found ? found[0] : "子时",
+        earlyLateZi: total >= 23 * 60 ? "晚子时" : total < 60 ? "早子时" : "非子时"
+      };
+    }
+
+    function getSolarTermWarning(dateText) {
+      const date = new Date(`${dateText}T12:00:00`);
+      const month = date.getMonth() + 1;
+      const day = date.getDate();
+      if (month === 2 && day >= 3 && day <= 5) {
+        return "出生日期靠近立春，年柱必须以后端节气交节时刻确认。";
+      }
+      if ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].includes(month) && (day <= 8 || day >= 21)) {
+        return "出生日期靠近节气窗口，月柱必须以后端太阳黄经与交节时刻确认。";
+      }
+      return "";
+    }
+
+    function checkedValue(name) {
+      const node = document.querySelector(`input[name="${name}"]:checked`);
+      return node ? node.value : "";
+    }
+
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.style.display = "block";
+    }
+
+    function hideError() {
+      errorBox.textContent = "";
+      errorBox.style.display = "none";
+    }
+
+    function pick(rand, list) {
+      return list[Math.floor(rand() * list.length)];
+    }
+
+    function numberIn(rand, min, max) {
+      return Math.floor(rand() * (max - min + 1)) + min;
+    }
+
+    function hashString(text) {
+      let h = 1779033703 ^ text.length;
+      for (let i = 0; i < text.length; i += 1) {
+        h = Math.imul(h ^ text.charCodeAt(i), 3432918353);
+        h = (h << 13) | (h >>> 19);
+      }
+      return h >>> 0;
+    }
+
+    function mulberry32(seed) {
+      return function random() {
+        let t = seed += 0x6D2B79F5;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function formatToday() {
+      return new Intl.DateTimeFormat("zh-CN", {
+        month: "long",
+        day: "numeric",
+        weekday: "short"
+      }).format(new Date());
+    }
+
+    function setupStarCanvas() {
+      const canvas = document.querySelector("#starCanvas");
+      const ctx = canvas.getContext("2d");
+      let stars = [];
+
+      function resize() {
+        const ratio = window.devicePixelRatio || 1;
+        canvas.width = Math.floor(window.innerWidth * ratio);
+        canvas.height = Math.floor(window.innerHeight * ratio);
+        canvas.style.width = `${window.innerWidth}px`;
+        canvas.style.height = `${window.innerHeight}px`;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        stars = Array.from({ length: Math.min(96, Math.floor(window.innerWidth / 4)) }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: Math.random() * 1.45 + 0.35,
+          speed: Math.random() * 0.14 + 0.035
+        }));
+      }
+
+      function drawAstrolabe() {
+        const cx = window.innerWidth / 2;
+        const cy = Math.min(250, window.innerHeight * 0.28);
+        const radius = Math.min(window.innerWidth * 0.43, 178);
+        ctx.save();
+        ctx.strokeStyle = "rgba(248, 216, 140, 0.18)";
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 4; i += 1) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius - i * 34, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        for (let i = 0; i < 12; i += 1) {
+          const angle = (Math.PI * 2 * i) / 12;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(angle) * 30, cy + Math.sin(angle) * 30);
+          ctx.lineTo(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        drawAstrolabe();
+        ctx.fillStyle = "rgba(255, 244, 204, 0.75)";
+        stars.forEach((star) => {
+          star.y += star.speed;
+          if (star.y > window.innerHeight + 5) star.y = -5;
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        requestAnimationFrame(tick);
+      }
+
+      resize();
+      tick();
+      window.addEventListener("resize", resize);
+    }
+
+    function setupDemoPreview() {
+      const params = new URLSearchParams(location.search);
+      if (params.get("demo") !== "1") return;
+      document.querySelector("#name").value = params.get("name") || "小满";
+      document.querySelector("#birthday").value = params.get("birthday") || "1998-08-18";
+      document.querySelector("#birthClock").value = params.get("time") || "09:36";
+      document.querySelector("#birthPlace").value = params.get("place") || "上海";
+      document.querySelector("#longitude").value = params.get("lng") || "121.4737";
+      const profile = readProfile();
+      if (profile) {
+        lastProfile = profile;
+        renderReport(profile);
+      }
+    }
+
+    setupStarCanvas();
+    setupDemoPreview();
+  </script>
+</body>
+</html>
